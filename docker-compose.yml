@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  incident-db:
+    image: postgres:16
+    container_name: incident-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: incidenttracker
+      POSTGRES_USER: incident_user
+      POSTGRES_PASSWORD: incident_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - incident-db-data:/var/lib/postgresql/data
+
+  incident-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: incident-api
+    restart: unless-stopped
+    depends_on:
+      - incident-db
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://0.0.0.0:8080
+      Jwt__Key: "CHANGE_THIS_IN_ENVIRONMENT_VARIABLES"
+      Jwt__Issuer: "IncidentTracker"
+      Jwt__Audience: "IncidentTrackerClients"
+      Jwt__AccessTokenMinutes: "60"
+      DemoAuth__Username: "admin"
+      DemoAuth__Password: "alguma-senha-decente"
+    ports:
+      - "8080:8080"
+
+volumes:
+  incident-db-data:

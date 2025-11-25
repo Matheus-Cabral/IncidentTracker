@@ -1,0 +1,21 @@
+# .NET
+bin/
+obj/
+**/bin/
+**/obj/
+
+# VS / Rider / tools
+.vs/
+.idea/
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Docker
+*.pid
+
+# OS
+.DS_Store
+Thumbs.db
