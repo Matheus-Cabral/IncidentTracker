@@ -20,9 +20,9 @@ This project intentionally avoids “toy app” patterns and instead showcases *
 - [Environment Variables](#environment-variables)
 - [Database Schema](#database-schema)
 - [Testing](#testing)
+- [Live Demo](#live-demo)
 - [Future Improvements](#future-improvements)
-- [License](#license)
-
+  
 ---
 
 # 🔍 Overview
@@ -315,6 +315,25 @@ Uses:
 - xUnit
 - FluentAssertions
 - EF Core InMemory
+
+---
+
+# 🌐 Live Demo
+
+You can access the live Swagger UI here:
+
+👉 **https://incidenttracker.den42.tech/swagger**
+
+### ⚠️ Disclaimer  
+This API is hosted on a **personal homelab server**, not a production cloud.  
+Uptime is **not guaranteed** — the server may go offline for:
+- maintenance  
+- updates  
+- power/network failures  
+- experiments  
+- accidental self-inflicted chaos  
+
+If the live endpoint is offline, you can still run the project locally or via Docker using the instructions.
 
 ---
 
